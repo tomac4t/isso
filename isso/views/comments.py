@@ -416,7 +416,7 @@ class API(object):
             route = request.access_route + [remote_addr]
             remote_addr = next((addr for addr in reversed(route)
                                 if addr not in self.trusted_proxies), remote_addr)
-        return utils.anonymize(str(remote_addr))
+        return str(remote_addr)
 
     def create_cookie(self, **kwargs):
         """
